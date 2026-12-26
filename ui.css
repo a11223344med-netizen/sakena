@@ -24,3 +24,6 @@ input[type=file]:not([hidden]){width:100%;padding:12px}details.card summary{font
 #qsh{position:fixed;inset:0;z-index:8;background:#0008;display:flex;align-items:flex-end}#qsh>div{background:var(--bg);width:100%;max-height:85vh;overflow:auto;padding:20px;border-radius:30px 30px 0 0}
 #sp{position:fixed;inset:0;z-index:20;background:linear-gradient(160deg,#0d4f4b,#2bb3a6);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:bye .5s 1.6s forwards}#sp img{width:128px;border-radius:34px;animation:pop .8s}
 @keyframes bye{to{opacity:0;visibility:hidden}}@keyframes pop{from{transform:scale(.6);opacity:0}}
+button.go{font-size:1.15rem;min-height:64px;background:linear-gradient(135deg,#eab44c,#c47a1e);color:#1b1406}
+#zen{position:fixed;inset:0;z-index:15;background:#0b1f1d;color:#eef7f4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px}#zen b{font-size:3.6rem;color:#eab44c}
+.rem{display:block;padding:12px 0;color:var(--ac);font-weight:800;border-bottom:1px solid var(--line)}
