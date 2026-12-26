@@ -1,5 +1,5 @@
 <!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>سكينة</title>
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#4b2f7f">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0d4f4b">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#faf5ee;--card:#fff;--ink:#2b2440;--mute:#756d88;--ac:#6d4aa8;--gold:#e8a13a;--line:#ebe3d8}
@@ -19,10 +19,10 @@ nav button{flex:1;border:0;font-size:.7rem;padding:8px 2px}nav .on{color:var(--a
 #in img{width:120px;border-radius:30px}#wb{position:fixed;inset:0;z-index:8;background:#fff;display:flex;flex-direction:column}#wb canvas{flex:1;touch-action:none}
 [hidden]{display:none!important}
 </style>
+<link rel="stylesheet" href="ui.css">
 <div id="in"><img src="icon-512.png" alt=""><h1>سكينة</h1><div>هدوء، وخطوة خطوة هتوصل</div><input id="nm" placeholder="اسمك"><button id="go">يلا نبدأ</button></div>
 <main id="v"></main><nav id="nav"></nav>
 <div id="wb" hidden><div><input type="color" id="col" value="#4b2f7f"><button id="cl">مسح</button><button id="sv" class="p">حفظ</button><button id="x">قفل</button></div><canvas id="cv"></canvas></div>
-<script src="tools.js"></script>
 <script>
 const $=s=>document.querySelector(s),DAY=864e5,START=new Date(2026,11,25).getTime(),SUB=['عربي','إنجليزي','رياضة','فيزياء','كيمياء'];
 let S={name:'',done:{},edit:{},custom:[],hours:0,dark:false,exam:'',log:{},pray:{},day:'',plan:[]};
@@ -59,7 +59,7 @@ function today(){if(S.day!=key()){S.day=key();S.plan=fill(all(new Date()),Date.n
 const streak=()=>{let n=0,d=new Date();if(!S.log[key(d)])d.setDate(d.getDate()-1);while(S.log[key(d)]){n++;d.setDate(d.getDate()-1)}return n};
 const addLog=m=>{S.log[key()]=Math.max(0,(S.log[key()]||0)+m)};
 let tab='today',sub='',end=0,len=25,urls=[];
-const TABS={today:'☀️ اليوم',list:'📚 التراكمات',study:'✏️ يلا نذاكر',focus:'⏳ تركيز',tools:'🧰 أدوات',more:'⚙️ المزيد'};
+const TABS={today:'☀️ اليوم',list:'📚 التراكمات',study:'✏️ يلا نذاكر',focus:'⏳ تركيز',more:'⚙️ المزيد'};
 const item=x=>`<div class="row"><span><b>${x.s}</b> ${esc(x.n)}<small>باقي ${hm(x.left)}</small></span><button data-e="${esc(x.id)}">المدة</button><button data-d="${esc(x.id)}" data-h="${x.left}">خلصت</button></div>`;
 function db(mode,fn){return new Promise((ok,no)=>{const r=indexedDB.open('sakina',1);r.onupgradeneeded=()=>r.result.createObjectStore('f',{keyPath:'id',autoIncrement:true});r.onerror=()=>no(r.error);r.onsuccess=()=>{const t=r.result.transaction('f',mode),q=fn(t.objectStore('f'));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)}})}
 const put=o=>db('readwrite',s=>s.add({...o,sub})).then(draw).catch(()=>alert('الملف ما اتحفظش، غالباً المساحة'));
@@ -78,7 +78,6 @@ async function draw(){
  if(tab=='focus')h=`<div class="card hero" style="text-align:center"><b id="tm" style="font-size:4rem">${len}:00</b>ركّز، والموبايل على جنب</div><div class="g">${[25,45,60,90].map(m=>`<button data-m="${m}">${m} دقيقة</button>`).join('')}</div><p><button class="p" data-a="run" style="width:100%">${end?'إيقاف':'ابدأ'}</button></p><small>دقايق النهارده: ${S.log[key()]||0}</small>`;
  if(tab=='more'){const pr=S.pray[key()]||[];h='<h2>🕌 صلاة النهارده</h2><div class="card">'+['الفجر','الظهر','العصر','المغرب','العشاء'].map((p,i)=>`<label><input type="checkbox" data-p="${i}" ${pr[i]?'checked':''}> ${p} </label>`).join('')+'</div><h2>📅 جدول نزول المحاضرات</h2>'+DN.map((d,i)=>{const l=W.filter(w=>w[0]==i);return l.length?`<div class="card"><b>${d}</b>${l.map(w=>`<small>${w[2]}: ${w[3]}${w[1]?' الساعة '+(w[1]-12):''}</small>`).join('')}</div>`:''}).join('')
   +`<h2>📊 آخر 7 أيام</h2><div class="card">${[...Array(7)].map((_,i)=>{const d=new Date(now-i*DAY);return`<small>${DN[d.getDay()]}: ${S.log[key(d)]||0} دقيقة</small>`}).join('')}</div><h2>الإعدادات</h2><div class="card">ساعات اليوم <select id="hr">${[0,6,8,10,12,14].map(n=>`<option value="${n}" ${n==S.hours?'selected':''}>${n||'الخطة المتدرجة'}</option>`).join('')}</select><p>ميعاد الامتحان <input type="date" id="ex" value="${S.exam}"></p><button data-a="dark">ليلي / نهاري</button> <button data-a="exp">نسخة احتياطية</button> <label>استرجاع <input type="file" id="imp" accept=".json"></label><small>النسخة فيها تقدمك، مش الملفات المرفوعة.</small></div>`}
- if(tab=='tools')h=toolsHTML();
  v.innerHTML=h}
 document.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.t){tab=d.t;sub=''}else if('s'in d)sub=d.s;else if(d.m){len=+d.m;end=0}else if(d.r){if(!confirm('تحذف؟'))return;db('readwrite',s=>s.delete(+d.r)).then(draw);return}
@@ -107,4 +106,4 @@ cl.onclick=()=>c.clearRect(0,0,cv.width,cv.height);x.onclick=()=>wb.hidden=true;
 go.onclick=()=>{S.name=nm.value.trim()||'بطل';save();$('#in').hidden=true;draw()};
 if(S.name)$('#in').hidden=true;draw();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
-</script></html>
+</script><script src="ui.js"></script></html>
