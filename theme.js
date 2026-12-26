@@ -12,4 +12,3 @@ draw=async function(){await prev4();
  if(tab=='more'&&page=='set'){v.querySelector('#imp')?.closest('.card').remove();v.querySelectorAll('[data-n="col"]').forEach(b=>b.textContent=(S.color==b.dataset.k?'✓ ':'')+({'#12857b':'زمردي','#4f6bd6':'ليلي أزرق','#8a54b8':'بنفسجي','#b8663a':'دافي'})[b.dataset.k])}
  if(tab=='quran'){const m=v.querySelector('.mushaf');if(m){m.classList.toggle('qnight',!!S.qnight);m.insertAdjacentHTML('beforebegin',`<div class="seg"><button class="${S.qnight?'':'on'}" data-q2="day">☀️ مصحف نهاري</button><button class="${S.qnight?'on':''}" data-q2="night">🌙 مصحف ليلي</button></div>`)}}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-q2]');if(!b)return;S.qnight=b.dataset.q2=='night';save();draw()});
-draw();

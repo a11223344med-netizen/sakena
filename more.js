@@ -3,7 +3,7 @@ const part=(total,from,len)=>from<.05&&len>=total-.05?'المحاضرة كامل
 const line=(x,i)=>`<p style="margin:10px 0"><i class="chip" style="--c:${COL[x.s]}">${x.s}</i> <b>${esc(x.n)}</b><small>${i}</small></p>`;
 function dayPlan(d){const k=key(d);if(S.plans?.[k])return S.plans[k];const a=all(d).map(x=>({...x,left:x.h}));let l=[];for(const t=new Date(START);key(t)<=k;t.setDate(t.getDate()+1))l=fill(a.filter(x=>!x.at||x.at<=+t),+t);return l}
 function fullPlan(){const now=Date.now(),a=all(new Date(now+200*DAY)),map=Object.fromEntries(a.map(x=>[x.id,x])),pos={},out=[];
- const tl=today().map(p=>{const x=map[p.id],done=S.done[p.id]||0,from=p.ok?Math.max(0,done-p.h):done;if(!p.ok)x.left-=p.h;pos[p.id]=from+p.h;return{...p,info:(p.ok?'✅ خلصت · ':'')+part(x.h,from,p.h)}});
+ const tl=today().filter(p=>map[p.id]).map(p=>{const x=map[p.id],done=S.done[p.id]||0,from=p.ok?Math.max(0,done-p.h):done;if(!p.ok)x.left-=p.h;pos[p.id]=from+p.h;return{...p,info:(p.ok?'✅ خلصت · ':'')+part(x.h,from,p.h)}});
  out.push({t:now,l:tl});
  for(let i=1;i<150&&a.some(x=>!x.at&&open(x));i++){const t=now+i*DAY;out.push({t,l:fill(a.filter(x=>!x.at||x.at<=t),t).map(p=>{const x=map[p.id],from=pos[p.id]??(S.done[p.id]||0);pos[p.id]=from+p.h;return{...p,info:part(x.h,from,p.h)}})})}
  return out}
@@ -16,4 +16,3 @@ draw=async function(){await prev3();(S.plans??={})[S.day]=S.plan;
  if(tab=='today'){const t=fullPlan()[0].l;v.querySelectorAll('button.row[data-id]').forEach(b=>{const x=t.find(p=>p.id==b.dataset.id);if(x)b.querySelector('small').textContent=x.info})}
  save()};
 document.addEventListener('click',e=>{if(e.target.closest('[data-m2]')){days=999;draw()}});
-draw();

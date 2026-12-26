@@ -10,4 +10,3 @@ fill=function(items,t){return fill0(items.filter(x=>{if(!x.at||!x.n.startsWith('
  return !dep||dep.left<.1}),t)};
 if(!S.v2){S.v2=1;S.plans={};if(!S.plan.some(p=>p.ok))S.day='';else S.plan=S.plan.filter(p=>p.ok||!p.n.startsWith('حل '));save()}
 S.plan.forEach(p=>{const b=B.find(y=>y.id==p.id);if(b)p.n=b.n});
-draw();

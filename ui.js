@@ -54,4 +54,3 @@ document.addEventListener('click',e=>{
  save();draw()});
 document.addEventListener('change',e=>{const f=e.target.dataset.f;if(!f||!pick)return;const val=e.target.value;if(f=='dur'){if(!(+val>0))return;S.edit[pick]=+val;S.day=''}else S.meta[pick][f]=val;save();draw()});
 setInterval(()=>{if(!tEnd)return;const s=Math.max(0,Math.round((tEnd-Date.now())/1000)),t=document.querySelector('#tx');if(t){t.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');document.querySelector('#rg').style.setProperty('--p',100-s/flen/.6+'%')}if(!s){tEnd=0;if(!rest)addLog(flen);save();navigator.vibrate?.(600);alert(rest?'يلا نرجع نذاكر 💪':'برافو! خد راحة');draw()}},1000);
-draw();

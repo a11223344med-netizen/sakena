@@ -20,4 +20,3 @@ document.addEventListener('change',e=>{const k=e.target.dataset.azt;if(k&&e.targ
 setInterval(()=>{const n=new Date().toTimeString().slice(0,5);for(const k in AZ)if(azT(k)==n&&S.azn!=key()+k){S.azn=key()+k;save();const msg='حان الآن وقت '+AZ[k][0];if(window.Notification?.permission=='granted')navigator.serviceWorker.ready.then(r=>r.showNotification('سكينة',{body:msg,icon:'icon-192.png'}));draw()}},20000);
 // المصحف والتفسير وأذكارك بينزلوا مرة واحدة لوحدهم
 (async()=>{try{const c=await caches.open('quran');for(const u of['quran/quran-uthmani','quran/ar.muyassar'])if(!await c.match(API+u))await c.add(API+u);await azLoad()}catch(e){}})();
-draw();

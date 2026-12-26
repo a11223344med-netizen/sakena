@@ -22,4 +22,3 @@ document.addEventListener('click',async e=>{const s=e.target.closest('[data-o]')
  if(k=='jump'){const n=+document.querySelector('#pj').value;if(n>=1&&n<=604){S.qp=n;save();draw()}}
  else if(k=='taf'){const el=document.querySelector('#taf');el.textContent='بيحمّل…';try{const d=await get('page/'+S.qp+'/ar.muyassar');el.innerHTML=d.ayahs.map(a=>`<div class="card"><small>${a.surah.name} · ${a.numberInSurah}</small>${esc(a.text)}</div>`).join('')}catch(x){el.textContent='محتاج نت، أو نزّل المصحف الأول'}}
  else if(k=='dl'){b.textContent='بينزّل…';try{const c=await caches.open('quran');await c.add(API+'quran/quran-uthmani');await c.add(API+'quran/ar.muyassar');b.textContent='✅ اتنزّل، يشتغل من غير نت'}catch(x){b.textContent='ماتنزّلش، اتأكد من النت'}}});
-draw();

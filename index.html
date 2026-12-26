@@ -47,7 +47,7 @@ one('كيمياء','شهر 5 أسبوع 3',11.33);one('كيمياء','شهر 5 �
 const W=[[0,0,'إنجليزي','حل',2],[0,0,'رياضة','شرح',5.5],[2,0,'عربي','شرح',5],[3,0,'إنجليزي','شرح',3],[3,0,'رياضة','شرح',5.5],[3,13,'فيزياء','شرح',8],[4,18,'كيمياء','مراجعة الخميس',2.5],[6,0,'عربي','حل',2],[6,0,'كيمياء','محاضرة',12]];
 const DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 function rel(until){const a=[];for(let d=new Date(START);d<=until;d.setDate(d.getDate()+1))W.forEach(([w,h,s,k,e])=>{const at=new Date(d).setHours(h);if(d.getDay()==w&&at>START&&at<=until&&!(w==4&&at>START+112*DAY))a.push({id:'n'+key(d)+s+k,s,n:k+' '+d.getDate()+'/'+(d.getMonth()+1),h:e,at})});return a}
-const all=u=>[...B,...S.custom,...rel(u)].map(x=>{const h=S.edit[x.id]||x.h;return{...x,h,left:h-(S.done[x.id]||0)}});
+let all=u=>[...B,...S.custom,...rel(u)].map(x=>{const h=S.edit[x.id]||x.h;return{...x,h,left:h-(S.done[x.id]||0)}});
 const open=x=>x.left>=.1,isNew=(x,t)=>x.at&&t-x.at<7*DAY;
 let cap=t=>{const i=Math.floor((t-START)/DAY);return +S.hours||(i<2?6:i<15?10:i<25?12:14)};
 function fill(items,t){let c=cap(t);const out=[],take=(x,m)=>{const h=Math.min(x.left,m,c);if(h<.1)return 0;out.push({id:x.id,s:x.s,n:x.n,h});x.left-=h;c-=h;return h};
@@ -107,4 +107,4 @@ cl.onclick=()=>c.clearRect(0,0,cv.width,cv.height);x.onclick=()=>wb.hidden=true;
 go.onclick=()=>{S.name=nm.value.trim()||'بطل';save();$('#in').hidden=true;draw()};
 if(S.name)$('#in').hidden=true;draw();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
-</script><script src="ui.js"></script><script src="quran.js"></script><script src="extra.js"></script><script src="boost.js"></script><script src="more.js"></script><script src="names.js"></script><script src="week.js"></script><script src="theme.js"></script><script src="v1.js"></script><script src="adhkar.js"></script><script src="nasheed.js"></script></html>
+</script><script src="ui.js"></script><script src="quran.js"></script><script src="extra.js"></script><script src="boost.js"></script><script src="more.js"></script><script src="names.js"></script><script src="week.js"></script><script src="theme.js"></script><script src="v1.js"></script><script src="adhkar.js"></script><script src="nasheed.js"></script><script src="plus.js"></script><script src="easy.js"></script><script src="pro.js"></script><script src="fix.js"></script></html>

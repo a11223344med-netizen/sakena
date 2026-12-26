@@ -14,4 +14,3 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-b]')
  if(k=='inst'){inst.prompt();inst=null;draw()}
  else if(k=='zen'){zen=today().find(p=>!p.ok);zt=Date.now();zenDraw();try{lock=await navigator.wakeLock.request('screen')}catch(x){}document.documentElement.requestFullscreen?.().catch(()=>{})}
  else if(k=='stop'){addLog(Math.round((Date.now()-zt)/6e4));save();zen=null;zenDraw();lock?.release();document.fullscreenElement&&document.exitFullscreen();draw()}});
-draw();
