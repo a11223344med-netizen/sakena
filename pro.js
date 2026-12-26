@@ -4,9 +4,8 @@ const P=()=>(S.pro??={cards:[],err:[],rev:{},sum:{},park:[],ex:[],goal:50});
 const dueRev=()=>all(new Date()).filter(x=>{const d=S.hist?.[x.id]?.day;return d&&x.left<.1&&(P().rev[x.id]?.due||plusDays0(d,1))<=key()});
 const plusDays0=(day,n)=>{const d=new Date(day+'T12:00');d.setDate(d.getDate()+n);return key(d)};
 const quiz=()=>[...P().cards,...P().err].filter(c=>(c.due||'')<=key()).sort(()=>Math.random()-.5);
-let cur=null,shown=false,five=0,ac=null;
+let cur=null,shown=false,five=0;
 const sel=id=>`<select id="${id}">${SUB.map(s=>`<option>${s}</option>`).join('')}</select>`;
-function noise(){if(ac){ac.close();ac=null;return}ac=new AudioContext();const n=ac.sampleRate*4,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3}const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=.4;s.buffer=b;s.loop=true;s.connect(g).connect(ac.destination);s.start()}
 const week=()=>[...Array((new Date().getDay()+1)%7+1)].reduce((a,_,i)=>a+(S.log[plusDays(-i)]||0),0)/60;
 const PT=[['quiz','🧠','اختبرني'],['cards','🃏','أضف سؤال'],['err','📕','دفتر الأخطاء'],['rev','🔁','مراجعات مستحقة'],['park','🅿️','ركن المشتتات'],['ex','📈','درجاتي'],['goal','🎯','هدف الأسبوع'],['find','🔍','دوّر على درس']];
 TILES.push(...PT);
@@ -21,7 +20,7 @@ function proPage(){const p=P();
  return''}
 const prevR=draw;
 draw=async function(){await prevR();const p=P();
- if(tab=='today'){const r=dueRev().length,q=quiz().length;v.querySelector('header').insertAdjacentHTML('afterend',`<div class="seg"><button data-pr="five">⚡ 5 دقايق بس</button><button data-pr="noise">${ac?'🔇 وقف الصوت':'🎧 صوت تركيز'}</button></div>${r||q?`<div class="seg">${r?`<button class="on" data-u="page" data-t="more" data-k="rev">🔁 راجع ${r} درس</button>`:''}${q?`<button class="on" data-u="page" data-t="more" data-k="quiz">🧠 ${q} سؤال</button>`:''}</div>`:''}`)}
+ if(tab=='today'){const r=dueRev().length,q=quiz().length;v.querySelector('header').insertAdjacentHTML('afterend',`<div class="seg"><button data-pr="five">⚡ 5 دقايق بس</button></div>${r||q?`<div class="seg">${r?`<button class="on" data-u="page" data-t="more" data-k="rev">🔁 راجع ${r} درس</button>`:''}${q?`<button class="on" data-u="page" data-t="more" data-k="quiz">🧠 ${q} سؤال</button>`:''}</div>`:''}`)}
  if(tab=='more'&&PT.some(t=>t[0]==page))v.insertAdjacentHTML('beforeend',proPage());
  const box=document.querySelector('#sh>div');if(pick&&pick!='add'&&box&&!box.querySelector('#sm'))box.insertAdjacentHTML('beforeend',`<small>بعد ما تخلص: اقفل كل حاجة واكتب اللي فاكره في 3 سطور</small><textarea id="sm" rows="3">${esc(p.sum[pick]||'')}</textarea>`)};
 document.addEventListener('input',e=>{if(e.target.id=='fq')document.querySelectorAll('button.row[data-id]').forEach(b=>b.hidden=!b.textContent.includes(e.target.value.trim()))});
@@ -35,6 +34,5 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-pr]');if(!
  else if(k=='park'){if(!val('#pk'))return;p.park.push(val('#pk'))}else if(k=='unpark')p.park.splice(i,1)
  else if(k=='exam'){const g=+val('#eg');if(!(g>=0&&g<=100)||!val('#eg'))return;p.ex.push({s:val('#es'),n:val('#en'),g,d:key()})}
  else if(k=='goal'){const g=+val('#gl');if(g>0)p.goal=g}
- else if(k=='noise')noise();
  else if(k=='five'){tab='focus';page='';fs=today().find(x=>!x.ok)?.s||SUB[0];rest=false;flen=5;tEnd=Date.now()+3e5}
  save();draw()});
