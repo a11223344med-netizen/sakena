@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap");
 :root{--bg:#eef4f2;--card:#fff;--ink:#12302d;--mute:#5d7773;--ac:#12857b;--gold:#eab44c;--line:#d8e6e2}
 .dark{--bg:#142522;--card:#1d332f;--ink:#eef7f4;--mute:#9bb8b2;--ac:#3cc4b7;--line:#2e4a45}
 body{font-size:17px;padding:0 0 110px}main{padding:0 16px 16px}
@@ -17,3 +18,9 @@ nav .on{background:#2bb3a626;color:var(--ac)}svg{width:28px;height:28px;fill:non
 #sh{position:fixed;inset:0;z-index:7;background:#0008;display:flex;align-items:flex-end}#sh>div{background:var(--bg);width:100%;max-height:90vh;overflow:auto;padding:20px;border-radius:30px 30px 0 0;border-top:5px solid var(--gold)}
 #sh input,#sh textarea,#sh select{width:100%;margin:4px 0 10px}
 input[type=file]:not([hidden]){width:100%;padding:12px}details.card summary{font-weight:800;min-height:32px}
+.mini{width:84px;height:84px;margin:auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) var(--p),var(--line) 0)}.mini b{width:66px;height:66px;border-radius:50%;background:var(--card);color:var(--ink);display:grid;place-items:center;font-size:1rem}
+.mushaf{background:#fff8ea;color:#1c1a14;border:2px solid #4f8a54;border-radius:22px;padding:16px;font:1.55rem/2.5 "Amiri Quran",serif;text-align:justify;direction:rtl;user-select:none;-webkit-user-select:none}.dark .mushaf{background:#10201d;color:#f1ead8}
+.ay.mk{background:#eab44c40}.ay i{color:#4f8a54;font-style:normal}.sname{text-align:center;background:#4f8a54;color:#fff;border-radius:14px}
+#qsh{position:fixed;inset:0;z-index:8;background:#0008;display:flex;align-items:flex-end}#qsh>div{background:var(--bg);width:100%;max-height:85vh;overflow:auto;padding:20px;border-radius:30px 30px 0 0}
+#sp{position:fixed;inset:0;z-index:20;background:linear-gradient(160deg,#0d4f4b,#2bb3a6);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:bye .5s 1.6s forwards}#sp img{width:128px;border-radius:34px;animation:pop .8s}
+@keyframes bye{to{opacity:0;visibility:hidden}}@keyframes pop{from{transform:scale(.6);opacity:0}}
