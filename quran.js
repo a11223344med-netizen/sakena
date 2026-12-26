@@ -1,6 +1,6 @@
 // المصحف: النص والتفسير من api.alquran.cloud، والتلاوة من cdn.islamic.network
 const API='https://api.alquran.cloud/v1/';let surahs=null,aya=null,hold,au=new Audio(),found=null;
-const get=async p=>{const r=await fetch(API+p);if(!r.ok)throw 0;return(await r.json()).data};
+let get=async p=>{const r=await fetch(API+p);if(!r.ok)throw 0;return(await r.json()).data};
 const RD={'ar.husary':'الحصري','ar.alafasy':'العفاسي','ar.minshawi':'المنشاوي','ar.abdulbasitmurattal':'عبد الباسط'};
 async function quranDraw(){
  S.qp??=1;const pg=S.qp,w=(S.wird??={})[key()]??=[];
