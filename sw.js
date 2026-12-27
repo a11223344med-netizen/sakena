@@ -1,3 +1,3 @@
-const F=['./','index.html','ui.css','fix.js','deen.js','spark.js','hub.js','last.js','pro.js','easy.js','plus.js','ui.js','quran.js','extra.js','boost.js','more.js','names.js','week.js','theme.js','v1.js','adhkar.js','nasheed.js','manifest.webmanifest','icon-192.png','icon-512.png'];
+const F=['./','index.html','ui.css','fix.js','calm.js','deen.js','spark.js','hub.js','last.js','pro.js','easy.js','plus.js','ui.js','quran.js','extra.js','boost.js','more.js','names.js','week.js','theme.js','v1.js','adhkar.js','nasheed.js','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open('s').then(c=>c.addAll(F)))});
 self.addEventListener('fetch',e=>{if(e.request.method!='GET')return;e.respondWith(fetch(e.request).then(r=>{if(r.status==200||r.type=='opaque'){const c=r.clone();caches.open('s').then(x=>x.put(e.request,c))}return r}).catch(()=>caches.match(e.request)))});
