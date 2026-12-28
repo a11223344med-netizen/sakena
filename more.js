@@ -5,7 +5,7 @@ function dayPlan(d){const k=key(d);if(S.plans?.[k])return S.plans[k];const a=all
 function fullPlan(){const now=Date.now(),a=all(new Date(now+200*DAY)),map=Object.fromEntries(a.map(x=>[x.id,x])),pos={},out=[];
  const tl=today().filter(p=>map[p.id]).map(p=>{const x=map[p.id],done=S.done[p.id]||0,from=p.ok?Math.max(0,done-p.h):done;if(!p.ok)x.left-=p.h;pos[p.id]=from+p.h;return{...p,info:(p.ok?'✅ خلصت · ':'')+part(x.h,from,p.h)}});
  out.push({t:now,l:tl});
- for(let i=1;i<150&&a.some(x=>!x.at&&open(x));i++){const t=now+i*DAY;out.push({t,l:fill(a.filter(x=>!x.at||x.at<=t),t).map(p=>{const x=map[p.id],from=pos[p.id]??(S.done[p.id]||0);pos[p.id]=from+p.h;return{...p,info:part(x.h,from,p.h)}})})}
+ for(let i=1;i<150&&(i<99||a.some(x=>!x.at&&open(x)));i++){const t=now+i*DAY;out.push({t,l:fill(a.filter(x=>!x.at||x.at<=t),t).map(p=>{const x=map[p.id],from=pos[p.id]??(S.done[p.id]||0);pos[p.id]=from+p.h;return{...p,info:part(x.h,from,p.h)}})})}
  return out}
 let days=14;
 planHTML=function(){const m=missed(),p=fullPlan();return head('الخطة','رايح فين وجاي منين')+`<div class="g"><div class="card">${ringS(pct(),'من القديم خلص')}</div><div class="card"><small>متوقع تخلص</small><b>${finish()}</b></div></div><div class="seg"><button data-t="list">📚 التراكمات</button><button data-u="page" data-t="more" data-k="log">✅ اللي خلصته</button></div>`
