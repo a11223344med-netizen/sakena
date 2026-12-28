@@ -17,6 +17,6 @@ document.addEventListener('click',e=>{const z=e.target.closest('[data-zz]');if(z
  if(k=='done'){(S.azd??={})[key()+azKind]=1;tab='today';page=''}else{azKind=k;tab='more';page='azkar'}
  save();draw()});
 document.addEventListener('change',e=>{const k=e.target.dataset.azt;if(k&&e.target.value){(S.azt??={})[k]=e.target.value;save();draw()}});
-setInterval(()=>{const n=new Date().toTimeString().slice(0,5);for(const k in AZ)if(azT(k)==n&&S.azn!=key()+k){S.azn=key()+k;save();const msg='حان الآن وقت '+AZ[k][0];if(window.Notification?.permission=='granted')navigator.serviceWorker.ready.then(r=>r.showNotification('سكينة',{body:msg,icon:'icon-192.png'}));draw()}},20000);
+setInterval(()=>{const n=new Date().toTimeString().slice(0,5);for(const k in AZ)if(azT(k)==n&&S.azn!=key()+k){S.azn=key()+k;save();const msg='حان الآن وقت '+AZ[k][0];if(window.Notification?.permission=='granted')navigator.serviceWorker.ready.then(r=>r.showNotification('سكينة',{body:msg,icon:'icon2-192.png'}));draw()}},20000);
 // المصحف والتفسير وأذكارك بينزلوا مرة واحدة لوحدهم
 (async()=>{try{const c=await caches.open('quran');for(const u of['quran/quran-uthmani','quran/ar.muyassar'])if(!await c.match(API+u))await c.add(API+u);await azLoad()}catch(e){}})();

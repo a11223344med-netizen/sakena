@@ -2,7 +2,7 @@
 const H=()=>(S.hub??={ch:[],deen:[],ramadan:'2027-02-08',khatma:'2027-03-09',hab:{},num:{}});
 async function sync(){let added=[];for(const c of H().ch.filter(c=>c.on)){try{const d=await(await fetch('/api/yt?url='+c.id)).json();for(const x of d.videos){if(x.at<c.since||c.seen.includes(x.v))continue;c.seen.push(x.v);const link='https://youtu.be/'+x.v;
   if(c.kind=='deen')H().deen.push({v:x.v,t:x.t,ch:c.name,due:x.at+c.days*DAY});else{const id='yt'+x.v;S.custom.push({id,s:c.sub,n:x.t,h:2,at:x.at});(S.meta??={})[id]={link}}added.push(x.t)}}catch(e){}}
- if(added.length){save();draw();if(window.Notification?.permission=='granted')navigator.serviceWorker.ready.then(r=>r.showNotification('سكينة: نزل جديد',{body:added.join('، '),icon:'icon-192.png'}))}return added.length}
+ if(added.length){save();draw();if(window.Notification?.permission=='granted')navigator.serviceWorker.ready.then(r=>r.showNotification('سكينة: نزل جديد',{body:added.join('، '),icon:'icon2-192.png'}))}return added.length}
 const HT=[['link','📡','ربط اليوتيوب'],['all','🏫','كل المنصات'],['deen','🕌','دورات دينية'],['ram','🌙','استعداد رمضان'],['khat','📖','ختمتي'],['fast','🤍','صيامي']];
 TILES.push(...HT);
 const left=d=>Math.ceil((new Date(d+'T00:00')-Date.now())/DAY);

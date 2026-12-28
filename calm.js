@@ -11,8 +11,7 @@ function home(){const p=today(),x=p.find(a=>!a.ok),rest_=p.filter(a=>!a.ok&&a!==
  <section class="next">${x?`<i class="chip" style="--c:${COL[x.s]}">${x.s}</i><h2>${esc(x.n)}</h2><small>${hm(x.h)}</small><button class="p" data-c0="start" data-k="25">ابدأ</button><div class="seg"><button data-c0="start" data-k="10">10 دقايق بس</button><button data-c0="done" data-k="${esc(x.id)}">خلصته ✓</button></div>`:'<h2>خلصت اللي عليك النهارده 👏</h2><button class="p" data-l="more">هات درس كمان</button>'}</section>
  ${S.quiet?'':`<section><div class="shead"><b>محطات النهارده</b><small>${n} من ${t}</small></div><div class="path">${[...Array(t)].map((_,i)=>`<i class="${i<n?'done':i==n?'now':''}">${i<n?'✓':i+1}</i>`).join('')}</div><div class="seg"><button data-c0="start" data-k="25">محطة 25 د</button><button data-c0="extra">+ محطة</button></div></section>
  ${rest_.length?`<h2>بعد كده</h2>${rest_.map(a=>row(a,hm(a.h))).join('')}`:''}
- <h2>المواد</h2><div class="strip">${SUB.map(s=>`<button class="sub" style="--c:${COL[s]}" data-o="${s}"><b>${ICO[s]||'📘'}</b>${s}</button>`).join('')}</div>
- <div class="quick">${[['pray','🕌','الصلاة'],['azkar','🤲','الأذكار'],['rev','🔁','المراجعة'],['goal','🎯','الهدف']].map(([a,i,l])=>`<button data-u="page" data-t="more" data-k="${a}">${i}<small>${l}</small></button>`).join('')}</div>`}
+ <h2>المواد</h2><div class="strip">${SUB.map(s=>`<button class="sub" style="--c:${COL[s]}" data-o="${s}"><b>${ICO[s]||'📘'}</b>${s}</button>`).join('')}</div>`}
  <button class="quiet" data-c0="quiet">${S.quiet?'اعرض كل حاجة':'وضع هادي: الدرس اللي عليك بس'}</button>`}
 const prevC=draw;
 draw=async function(){await prevC();
