@@ -29,3 +29,4 @@ if(!S.pub){const put=(n,t)=>{const x=B.find(y=>y.n==n),[h,m]=t.split(':');if(x)x
  [['الفراغية','4:25 6:01 5:10 9:02 6:07 5:03 9:03'],['الاستاتيكا','5:14 4:45 5:31 6:38 6:17 4:28 5:51'],['التفاضل','3:50 3:33 7:09 4:00 4:06 17:14 5:00 4:30 4:40 4:34 11:17']].forEach(([s,l])=>l.split(' ').forEach((t,i)=>put(s+': حصة '+(i+1),t)));
  put('التفاضل: التمهيدية 1','1:31');put('التفاضل: مراجعة 1','4:29');put('الاستاتيكا: مراجعة 3','10:00');
  if(!S.v9){S.v9=1;S.plans={};save()}}
+if(!S.pub){const d0=draw;draw=async function(){await d0();if(tab!='list')return;const n=B.filter(x=>x.id.startsWith('pl')&&x.at>Date.now()).slice(0,6);if(n.length)v.insertAdjacentHTML('beforeend',`<div class="card"><b>📐 حصص الرياضة الجاية</b><small>بتنزل كل واحدة في ميعادها مع السنتر، ومش بتتحسب تراكم قبلها.</small>${n.map(x=>`<p>${new Date(x.at).getDate()}/${new Date(x.at).getMonth()+1} · ${x.n}</p>`).join('')}</div>`)}}

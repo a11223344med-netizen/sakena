@@ -5,7 +5,9 @@ service cloud.firestore {
     function signed() { return request.auth != null; }
     function gp(g) { return /databases/$(database)/documents/groups/$(g); }
     function mp(g, u) { return /databases/$(database)/documents/groups/$(g)/members/$(u); }
-    function member(g) { return signed() && exists(mp(g, uid())); }
+    function alive(g) { return get(gp(g)).data.get('deleted', false) == false; }
+    function member(g) { return signed() && exists(mp(g, uid())) && alive(g); }
+    function inv(c) { return get(/databases/$(database)/documents/invitations/$(c)).data; }
     function role(g) { return get(mp(g, uid())).data.role; }
     function owner(g) { return signed() && get(gp(g)).data.ownerId == uid(); }
     function staff(g) { return member(g) && role(g) in ['owner', 'admin']; }
@@ -22,13 +24,14 @@ service cloud.firestore {
       allow get: if member(g);
       allow create: if signed()
         && request.resource.data.keys().hasOnly(['name','ownerId','createdAt','maxMembers','count','inviteCode','last'])
+        && request.resource.data.inviteCode is string && request.resource.data.inviteCode.matches('^[a-z0-9]{24}$')
         && request.resource.data.ownerId == uid() && request.resource.data.count == 1
         && request.resource.data.createdAt == request.time
         && request.resource.data.maxMembers is int
         && request.resource.data.maxMembers >= 2 && request.resource.data.maxMembers <= 50
         && request.resource.data.name is string && request.resource.data.name.size() <= 40
         && existsAfter(mp(g, uid()));
-      allow update: if signed() && (
+      allow update: if signed() && resource.data.get('deleted', false) == false && (
         // انضمام
         (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count','last'])
           && request.resource.data.count == resource.data.count + 1
@@ -43,10 +46,14 @@ service cloud.firestore {
           && canRemove(g, request.resource.data.last))
         // إعدادات المالك
         || (resource.data.ownerId == uid()
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','maxMembers','inviteCode'])
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','maxMembers','inviteCode','deleted'])
+          && request.resource.data.inviteCode.matches('^[a-z0-9]{24}$')
+          && request.resource.data.name is string && request.resource.data.name.size() <= 40
+          && request.resource.data.maxMembers is int
+          && (!('deleted' in request.resource.data) || (request.resource.data.deleted == true && resource.data.count == 1))
           && request.resource.data.maxMembers >= resource.data.count
           && request.resource.data.maxMembers <= 50));
-      allow delete: if signed() && resource.data.ownerId == uid() && resource.data.count == 1;
+      allow delete: if false; // الحذف ناعم عشان الـID مايتعادش استخدامه
 
       match /members/{u} {
         allow read: if member(g);
@@ -55,22 +62,22 @@ service cloud.firestore {
           && request.resource.data.uid == u && request.resource.data.joinedAt == request.time
           && request.resource.data.name is string && request.resource.data.name.size() <= 30
           && ((request.resource.data.role == 'owner' && !exists(gp(g)) && getAfter(gp(g)).data.ownerId == uid())
-            || (request.resource.data.role == 'member'
-              && get(/databases/$(database)/documents/invitations/$(request.resource.data.code)).data.groupId == g
-              && get(/databases/$(database)/documents/invitations/$(request.resource.data.code)).data.active == true
-              && get(/databases/$(database)/documents/invitations/$(request.resource.data.code)).data.expiresAt > request.time
+            || (request.resource.data.role == 'member' && alive(g)
+              && get(gp(g)).data.inviteCode == request.resource.data.code
+              && inv(request.resource.data.code).groupId == g
+              && inv(request.resource.data.code).active == true
+              && inv(request.resource.data.code).expiresAt > request.time
               && getAfter(gp(g)).data.count == get(gp(g)).data.count + 1
               && getAfter(gp(g)).data.last == uid()));
         allow update: if signed() && (
-          (uid() == u && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','stats'])
+          (uid() == u && member(g) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','stats'])
             && request.resource.data.name is string && request.resource.data.name.size() <= 30)
-          || (owner(g) && u != uid()
+          || (owner(g) && member(g) && u != uid()
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role'])
             && request.resource.data.role in ['admin','member']));
-        allow delete: if signed() && (
-          (canRemove(g, u) && getAfter(gp(g)).data.count == get(gp(g)).data.count - 1
-            && getAfter(gp(g)).data.last == u)
-          || (u == uid() && owner(g) && !existsAfter(gp(g))));
+        allow delete: if signed() && canRemove(g, u)
+          && getAfter(gp(g)).data.count == get(gp(g)).data.count - 1
+          && getAfter(gp(g)).data.last == u;
       }
 
       match /shared/{id} {
@@ -80,6 +87,10 @@ service cloud.firestore {
           && request.resource.data.by == uid() && request.resource.data.at == request.time
           && request.resource.data.name is string && request.resource.data.name.size() <= 30
           && request.resource.data.text is string && request.resource.data.text.size() <= 120;
+        allow update: if member(g) && resource.data.by == uid()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text'])
+          && request.resource.data.text is string && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 120;
         allow delete: if member(g) && (resource.data.by == uid() || staff(g));
       }
     }
@@ -89,10 +100,13 @@ service cloud.firestore {
       allow create: if signed() && code.size() >= 24
         && request.resource.data.keys().hasOnly(['groupId','createdBy','expiresAt','active'])
         && request.resource.data.createdBy == uid() && request.resource.data.active == true
+        && request.resource.data.expiresAt is timestamp
         && getAfter(gp(request.resource.data.groupId)).data.ownerId == uid()
+        && request.resource.data.expiresAt > request.time
         && request.resource.data.expiresAt < request.time + duration.value(31, 'd');
       allow update: if signed() && resource.data.createdBy == uid()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active']);
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active'])
+        && request.resource.data.active is bool;
       allow delete: if signed() && resource.data.createdBy == uid();
     }
   }
