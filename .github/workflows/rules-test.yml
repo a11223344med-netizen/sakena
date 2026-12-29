@@ -1,0 +1,44 @@
+
+name: اختبار قواعد Firestore
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'firestore.rules'
+      - 'rules.test.js'
+      - '.github/workflows/rules-test.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: تحميل المشروع
+        uses: actions/checkout@v4
+
+      - name: إعداد Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: إعداد Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: تثبيت وتشغيل اختبارات Firestore
+        run: |
+          mkdir t
+          cp firestore.rules rules.test.js t/
+          cd t
+          npm init -y
+          npm install @firebase/rules-unit-testing@4 firebase@11 firebase-tools@14
+          echo '{"firestore":{"rules":"firestore.rules"}}' > firebase.json
+          npx firebase emulators:exec --only firestore --project demo-sakina "node rules.test.js"
