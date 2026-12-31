@@ -15,7 +15,7 @@ if(!S.pub){
  cap=t=>{const k=key(new Date(t));return S.rest?.[k]?0:+S.hours||(k<='2026-12-29'?10:k=='2026-12-30'?12:14)};
  const isRev=x=>x.id=='u1'||/^en\d/.test(x.id)||x.id.includes('مراجعة')||x.n.includes('من اللي فات')||(x.s=='عربي'&&/سبوع/.test(x.n));
  fill=function(items,t){items=items.filter(x=>!x.at||x.at<=t);let c=cap(t);const day=c,out=[],take=(x,max)=>{const h=Math.min(x.left,max,c);if(h<.1)return 0;const o=out.find(p=>p.id==x.id);o?o.h+=h:out.push({id:x.id,s:x.s,n:x.n,h});x.left-=h;c-=h;return h};
-  const free=items.filter(x=>{if(!x.at||!x.n.startsWith('حل '))return true;const d=items.filter(y=>y.s==x.s&&y.at&&y.at<x.at&&y.n.startsWith('شرح ')).pop();return d?d.left<.1:false});
+  const free=items.filter(x=>{if(!x.at||!x.n.startsWith('حل '))return true;const d=items.filter(y=>y.s==x.s&&y.at&&y.at<x.at&&y.n.startsWith('شرح ')).pop();if(d)return d.left<.1;const p=x.s=='عربي'&&items.find(y=>y.id=='عربيمحاضرة 15');return p?p.left<.1:false});
   const share=(list,budget,max)=>{for(const x of list){if(budget<.1)break;budget-=take(x,Math.min(max,budget))}};
   const rv=()=>free.filter(x=>isRev(x)&&open(x)),nw=()=>free.filter(x=>!isRev(x)&&isNew(x,t)&&open(x));
   share(rv(),day*.35,4);share(nw(),day*.45,5);
